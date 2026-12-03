@@ -73,6 +73,11 @@ show_grid = True
 
 # Helper functions.
 # These functions draw reusable parts of the screen.
+def quit_game():
+    """Close the game window and exit the program."""
+    pygame.quit()
+    sys.exit()
+
 def center_prompt(title, subtitle):
     """Display a prompt and wait for a key or quit event."""
     center_title = BIG_FONT.render(title, True, MESSAGE_COLOR)
@@ -96,12 +101,10 @@ def center_prompt(title, subtitle):
         if event.type == pygame.KEYDOWN:
             break
         if event.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
+            quit_game()
 
     if event.key in (pygame.K_q, pygame.K_ESCAPE):
-        pygame.quit()
-        sys.exit()
+        quit_game()
 
 
 def save_screenshot():
@@ -266,13 +269,11 @@ while True:
     # Handle input and window events first, so keys can affect this turn.
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
+            quit_game()
 
         if event.type == pygame.KEYDOWN:
             if event.key in (pygame.K_q, pygame.K_ESCAPE):
-                pygame.quit()
-                sys.exit()
+                quit_game()
             elif event.key == pygame.K_p:
                 game_on = not game_on
             elif event.key == pygame.K_F12:
