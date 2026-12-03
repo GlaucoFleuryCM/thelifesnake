@@ -72,11 +72,12 @@ show_grid = True
 
 
 # Helper functions.
-# These functions draw reusable parts of the screen.
+# These functions handle reusable game actions and screen drawing.
 def quit_game():
     """Close the game window and exit the program."""
     pygame.quit()
     sys.exit()
+
 
 def center_prompt(title, subtitle):
     """Display a prompt and wait for a key or quit event."""
